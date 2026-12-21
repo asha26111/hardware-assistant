@@ -17,6 +17,11 @@ from hardware_tools import (
 load_dotenv()
 
 api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        api_key = None
 
 # Page configuration
 st.set_page_config(
@@ -30,7 +35,7 @@ st.caption("Ask questions about your laptop hardware")
 
 # Check API key
 if not api_key:
-    st.error("Gemini API key not found. Check your .env file.")
+    st.error("Gemini API key not found. Set GEMINI_API_KEY in .env or Streamlit secrets.")
     st.stop()
 
 # Create Gemini client
